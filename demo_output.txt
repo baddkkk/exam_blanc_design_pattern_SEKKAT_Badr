@@ -1,0 +1,62 @@
+
+=== 1. Appel anonyme : refusé par l'aspect de sécurité
+[INFO ] -> NeuralNetwork.predict([1.0, 0.0, 0.0])
+[WARN ] SECURITE accès refusé à NeuralNetwork.predict : utilisateur non authentifié
+[ERROR] !! NeuralNetwork.predict a levé AccessDeniedException : accès refusé à NeuralNetwork.predict : utilisateur non authentifié
+   => AccessDeniedException
+
+=== 2. USER : predict en état Construction (State) et train (rôle insuffisant)
+[INFO ] -> NeuralNetwork.predict([1.0, 0.0, 0.0])
+[ERROR] !! NeuralNetwork.predict a levé IllegalStateException : predict() impossible : le réseau est en état Construction (appeler fit() ou train())
+   => predict() impossible : le réseau est en état Construction (appeler fit() ou train())
+[INFO ] -> NeuralNetwork.train(double[1][], double[1][], 1, 0.1)
+[WARN ] SECURITE accès refusé à NeuralNetwork.train pour bob[USER] (rôles requis : ADMIN|DATA_SCIENTIST)
+[ERROR] !! NeuralNetwork.train a levé AccessDeniedException : accès refusé à NeuralNetwork.train pour bob[USER] (rôles requis : ADMIN|DATA_SCIENTIST)
+   => refusé
+
+=== 3. DATA_SCIENTIST : entraînement (Construction -> Training -> Trained)
+[INFO ] -> NeuralNetwork.train(double[80][], double[80][], 600, 0.5)
+[INFO ] <- NeuralNetwork.train = void/null [327842 us]
+
+=== 4. USER : prédictions (classe 0 attendue si x0 > x2)
+[INFO ] -> NeuralNetwork.predict([0.9, 0.5, 0.1])
+[INFO ] -> InputLayer.forward([0.9, 0.5, 0.1])
+[INFO ] <- InputLayer.forward = [0.9, 0.5, 0.1] [220 us]
+[INFO ] -> HiddenLayer.forward([0.9, 0.5, 0.1])
+[INFO ] <- HiddenLayer.forward = [1.0E-4, 0.0, 1.0, 2.0E-4, 0.0197] [41 us]
+[INFO ] -> OutputLayer.forward([1.0E-4, 0.0, 1.0, 2.0E-4, 0.0197])
+[INFO ] <- OutputLayer.forward = [1.0, 0.0] [18 us]
+[INFO ] <- NeuralNetwork.predict = [1.0, 0.0] [994 us]
+   entrée [0.9, 0.5, 0.1] -> P(classe0)=1.000  P(classe1)=0.000
+[INFO ] -> NeuralNetwork.predict([0.1, 0.5, 0.9])
+[INFO ] -> InputLayer.forward([0.1, 0.5, 0.9])
+[INFO ] <- InputLayer.forward = [0.1, 0.5, 0.9] [93 us]
+[INFO ] -> HiddenLayer.forward([0.1, 0.5, 0.9])
+[INFO ] <- HiddenLayer.forward = [0.9998, 1.0, 0.0, 0.9994, 0.2638] [32 us]
+[INFO ] -> OutputLayer.forward([0.9998, 1.0, 0.0, 0.9994, 0.2638])
+[INFO ] <- OutputLayer.forward = [0.0, 1.0] [17 us]
+[INFO ] <- NeuralNetwork.predict = [0.0, 1.0] [3895 us]
+   entrée [0.1, 0.5, 0.9] -> P(classe0)=0.000  P(classe1)=1.000
+
+=== 5. Décoration dynamique de la couche cachée (Dropout 30 %)
+[INFO ] -> NeuralNetwork.decorateLayer(1, ma.enset.nn.app.Main$$Lambda/0x00007f74d000e9e0@15327b79)
+[INFO ] <- NeuralNetwork.decorateLayer = void/null [2101 us]
+[INFO ] -> NeuralNetwork.predict([0.9, 0.5, 0.1])
+[INFO ] -> InputLayer.forward([0.9, 0.5, 0.1])
+[INFO ] <- InputLayer.forward = [0.9, 0.5, 0.1] [75 us]
+[INFO ] -> DropoutDecorator.forward([0.9, 0.5, 0.1])
+[INFO ] <- DropoutDecorator.forward = [1.0E-4, 0.0, 1.4286, 2.0E-4, 0.0281] [40 us]
+[INFO ] -> OutputLayer.forward([1.0E-4, 0.0, 1.4286, 2.0E-4, 0.0281])
+[INFO ] <- OutputLayer.forward = [1.0, 0.0] [4085 us]
+[INFO ] <- NeuralNetwork.predict = [1.0, 0.0] [4640 us]
+   sortie avec Dropout : [1.0, 1.182133527420825E-18]
+
+=== 6. Tableau de bord (Observer)
++------------- TABLEAU DE BORD -------------+
+| Etat courant        : Trained           |
+| Transitions         : 2                 |
+| Derniere epoque     : 600               |
+| Derniere perte      : 0.00114           |
+| Predictions servies : 3                 |
++-------------------------------------------+
+Transitions : [Construction -> Training, Training -> Trained]

@@ -1,0 +1,32 @@
+  [PASS] a1_activationValues                Sigmoide, Identity, ReLU : valeurs de référence
+  [PASS] a2_softmax                         SoftMax : somme = 1, ordre conservé, stable pour grandes valeurs
+  [PASS] a3_interchangeable                 Les fonctions sont interchangeables à l'exécution dans un neurone
+  [PASS] a4_factory                         ActivationFactory : création par nom, nom inconnu rejeté, extension par register()
+  [PASS] b1_adapter                         Adapter : LegacyTanh utilisable comme ActivationFunction
+  [PASS] b2_adapterInNetwork                Adapter : fonction 'tanh' (legacy) utilisable dans un réseau complet
+  [PASS] c1_fitAndPredict                   State : predict interdit en Construction, fit() -> Trained puis predict OK
+  [PASS] c2_trainTransitions                State : train() Construction -> Training -> Trained (séquence observée)
+  [PASS] c3_forbiddenDuringTraining         State : predict/fit/train interdits pendant l'état Training
+  [PASS] c4_fitTwiceAndRetrain              State : fit() deux fois et ré-entraînement (Trained -> Training -> Trained)
+  [PASS] c5_invalidTrainingData             State : données incohérentes -> exception, l'état reste Construction
+  [PASS] d1_observers                       Observer : plusieurs observateurs, retrait, compteur de prédictions
+  [PASS] d2_dashboardProgress               Observer : le tableau de bord reçoit la progression et la perte
+  [PASS] e1_decorators                      Decorator : normalisation L2, clipping, dropout (actif / désactivé)
+  [PASS] e2_stacking                        Decorator : empilement (Clipping(L2(couche))) et délégation au noyau
+  [PASS] e3_dynamicDecoration               Decorator : ajout DYNAMIQUE sur un réseau déjà construit modifie predict()
+  [PASS] e4_trainingIgnoresDecorators       Decorator : l'apprentissage n'est pas perturbé par les décorateurs
+  [PASS] f1_logging                         Aspect logging : appels du réseau ET des couches journalisés (entrée/sortie/durée)
+  [PASS] f2_loggingExceptions               Aspect logging : les exceptions sont journalisées puis propagées
+  [PASS] g1_unauthenticated                 Aspect sécurité : utilisateur non authentifié refusé
+  [PASS] g2_roleUser                        Aspect sécurité : rôle USER peut prédire mais ni entraîner ni fit ni décorer
+  [PASS] g3_roleScientistAndAudit           Aspect sécurité : DATA_SCIENTIST peut entraîner ; refus tracés dans l'audit
+  [PASS] m1_connectionWeight                Connexion : poids hors de [0,1] rejeté
+  [PASS] m2_weightedSum                     Neurone : S = somme(Xi*Wi) + b
+  [PASS] m3_topology                        Builder : topologie 3-5-2 de la figure 11.1 (25 connexions, poids dans [0,1])
+  [PASS] m4_builderValidation               Builder : spécifications invalides rejetées
+  [PASS] m5_inputSize                       Template Method : couche d'entrée refuse un vecteur de mauvaise taille
+  [PASS] s1_singleton                       Singleton : AppLogger et SecurityContext n'ont qu'une instance
+  [PASS] t1_xor                             Apprentissage : XOR (2-6-1 sigmoïde) appris par rétropropagation
+  [PASS] t2_classification                  Apprentissage : classification 3-5-2 SoftMax, perte décroissante, précision >= 90 %
+
+Résultat : 30 tests, 30 réussis, 0 échecs
